@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{font-family:Arial;text-align:center;padding:15px;background:#111;color:white}
-a.btn{display:inline-block;padding:13px 16px;margin:5px;font-size:14px;border-radius:10px;background:#ff7a00;color:white;text-decoration:none;font-weight:bold}
-a.green{background:#25D366}
-a.purple{background:#6a1b9a}
-a.red{background:#d32f2f}
-a.blue{background:#0a2540}
+button.btn,a.btn{display:inline-block;padding:13px 16px;margin:5px;font-size:14px;border-radius:10px;background:#ff7a00;color:white;text-decoration:none;font-weight:bold;border:none;cursor:pointer;font-family:Arial}
+button.green,a.green{background:#25D366}
+button.purple,a.purple{background:#6a1b9a}
+button.red,a.red{background:#d32f2f}
+button.blue,a.blue{background:#0a2540}
 .card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:540px;text-align:left;scroll-margin-top:20px}
 .product{border:1px solid #eee;padding:12px;border-radius:12px;margin:12px 0;text-align:center}
 .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
@@ -26,7 +26,7 @@ details.escrow-details[open] summary{background:#4a1270}
 </head>
 <body>
 <h1>Zim</h1>
-<p>Tap a button - it scrolls you to that section. No dead buttons.</p>
+<p>Tap a button - it opens + scrolls you. No dead buttons.</p>
 
 <details class="escrow-details" id="escrow-home">
 <summary>🔒 ESCROW - Tap To See How It Works ▼</summary>
@@ -43,93 +43,86 @@ details.escrow-details[open] summary{background:#4a1270}
 <p>❌ <b>No delivery? Wrong / Damaged?</b> Tap Dispute - Escrow keeps Pi safe. Pi will NOT go to seller while dispute is open.</p>
 <p>⚠️ <b>Rules:</b><br>• Do NOT pay outside Escrow<br>• Do NOT tap Confirm if you have NOT received<br>• Always check product before confirming</p>
 </div>
-<a class="btn purple" href="#escrow-pay">Pay To Escrow</a>
-<a class="btn green" href="#escrow-confirm">Confirm Delivery - Release Pi</a>
-<a class="btn red" href="#escrow-dispute">Open Dispute</a>
-<a class="btn blue" href="#escrow-track">Track Escrow</a>
+<button class="btn purple" onclick="go('escrow-pay')">Pay To Escrow</button>
+<button class="btn green" onclick="go('escrow-confirm')">Confirm Delivery - Release Pi</button>
+<button class="btn red" onclick="go('escrow-dispute')">Open Dispute</button>
+<button class="btn blue" onclick="go('escrow-track')">Track Escrow</button>
 <p style="text-align:center;color:#666;font-size:13px">Tap the purple ESCROW bar again to close instructions.</p>
 </div>
 </details>
 
 <div class="card">
 <h3>Categories - Tap One</h3>
-<a class="btn" href="#all">All</a>
-<a class="btn" href="#electronics">Electronics</a>
-<a class="btn" href="#fashion">Fashion</a>
-<a class="btn" href="#home">Home</a>
-<a class="btn" href="#beauty">Beauty</a>
-<a class="btn" href="#phones">Phones</a>
-<a class="btn" href="#computers">Computers</a>
-<a class="btn" href="#groceries">Groceries</a>
-<a class="btn" href="#sports">Sports</a>
-<a class="btn" href="#baby">Baby & Toys</a>
+<button class="btn" onclick="go('all')">All</button>
+<button class="btn" onclick="go('electronics')">Electronics</button>
+<button class="btn" onclick="go('fashion')">Fashion</button>
+<button class="btn" onclick="go('home')">Home</button>
+<button class="btn" onclick="go('beauty')">Beauty</button>
+<button class="btn" onclick="go('phones')">Phones</button>
+<button class="btn" onclick="go('computers')">Computers</button>
+<button class="btn" onclick="go('groceries')">Groceries</button>
+<button class="btn" onclick="go('sports')">Sports</button>
+<button class="btn" onclick="go('baby')">Baby & Toys</button>
 </div>
 
 <div class="card">
-<a class="btn" href="#buy">Buy</a>
-<a class="btn" href="#sell">Sell</a>
-<a class="btn" href="#track">Track</a>
-<a class="btn purple" href="#escrow-home">🔒 Escrow</a>
+<button class="btn" onclick="go('buy')">Buy</button>
+<button class="btn" onclick="go('sell')">Sell</button>
+<button class="btn" onclick="go('track')">Track</button>
+<button class="btn purple" onclick="go('escrow-home')">🔒 Escrow</button>
 </div>
 
 <div class="card" id="all"><h2>All Products - Scroll Down</h2><p>All categories are below on one page. Tap a category above to jump to it. All payments are Pi only + Escrow protected.</p></div>
 
 <div class="card" id="electronics">
 <h2>Electronics</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"><h3>Wireless Earbuds</h3><p>12 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"><h3>Smart Watch</h3><p>25 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"><h3>Bluetooth Speaker</h3><p>15 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"><h3>Wireless Earbuds</h3><p>12 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"><h3>Smart Watch</h3><p>25 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"><h3>Bluetooth Speaker</h3><p>15 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="fashion">
 <h2>Fashion</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Sneakers</h3><p>18 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"><h3>Jacket</h3><p>22 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"><h3>Handbag</h3><p>14 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Sneakers</h3><p>18 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"><h3>Jacket</h3><p>22 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"><h3>Handbag</h3><p>14 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="home">
 <h2>Home</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"><h3>LED Lamp</h3><p>10 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500"><h3>Bed Sheet</h3><p>16 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500"><h3>Wall Clock</h3><p>7 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"><h3>LED Lamp</h3><p>10 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500"><h3>Bed Sheet</h3><p>16 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500"><h3>Wall Clock</h3><p>7 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="beauty">
 <h2>Beauty</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500"><h3>Face Cream</h3><p>8 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"><h3>Lipstick</h3><p>9 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"><h3>Perfume</h3><p>20 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500"><h3>Face Cream</h3><p>8 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"><h3>Lipstick</h3><p>9 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"><h3>Perfume</h3><p>20 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="phones">
 <h2>Phones</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=500"><h3>Phone Case</h3><p>5 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"><h3>Charger</h3><p>6 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><h3>Earphone</h3><p>4 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?w=500"><h3>Phone Case</h3><p>5 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500"><h3>Charger</h3><p>6 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><h3>Earphone</h3><p>4 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="computers">
 <h2>Computers</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"><h3>Laptop</h3><p>120 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500"><h3>Mouse</h3><p>8 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"><h3>Keyboard</h3><p>10 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"><h3>Laptop</h3><p>120 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500"><h3>Mouse</h3><p>8 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"><h3>Keyboard</h3><p>10 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="groceries">
 <h2>Groceries</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"><h3>Rice 10kg</h3><p>7 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500"><h3>Cooking Oil</h3><p>9 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500"><h3>Sugar</h3><p>6 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"><h3>Rice 10kg</h3><p>7 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500"><h3>Cooking Oil</h3><p>9 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500"><h3>Sugar</h3><p>6 Pi - 🔒 Escrow Protected</p><button class="btn purple" onclick="go('escrow-pay')">Buy With Pi - Escrow</button></div>
 </div>
 
 <div class="card" id="sports">
 <h2>Sports</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500"><h3>Football</h3><p>9 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=500"><h3>Dumbbells</h3><p>19 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Running Shoes</h3><p>21 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
-</div>
-
-<div class="card" id="baby">
-<h2>Baby & Toys</h2>
-<div class="product"><img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7
+<div class="product"><img
