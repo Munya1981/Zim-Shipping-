@@ -1,84 +1,104 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Zim Shipping - Global Platform</title>
+<title>Zim</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;text-align:center;padding:10px;background:#f5f5f5;margin:0}
-.nav{background:#0b6e4f;padding:15px}
-.nav button{background:white;color:#0b6e4f;border:none;padding:10px 12px;margin:3px;border-radius:20px;font-weight:bold}
-.box{background:white;padding:20px;border-radius:15px;max-width:420px;margin:15px auto}
-input,select{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:8px}
-.btn{background:#0b6e4f;color:white;padding:15px;border:none;border-radius:10px;font-size:18px;width:100%}
-.page{display:none}.active{display:block}
+body{font-family:Arial;text-align:center;padding:15px;background:#111;color:white}
+a.btn{display:inline-block;padding:13px 16px;margin:5px;font-size:14px;border-radius:10px;background:#ff7a00;color:white;text-decoration:none;font-weight:bold}
+a.green{background:#25D366}
+a.purple{background:#6a1b9a}
+a.red{background:#d32f2f}
+a.blue{background:#0a2540}
+.card{background:white;color:black;padding:18px;border-radius:15px;margin:15px auto;max-width:540px;text-align:left}
+.product{border:1px solid #eee;padding:12px;border-radius:12px;margin:12px 0;text-align:center}
+.product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+html{scroll-behavior:smooth}
+.escrow-box{background:#f3e8ff;border:2px solid #6a1b9a;padding:15px;border-radius:12px;margin:10px 0}
+.step{background:#eef1f3;padding:10px;border-radius:10px;margin:8px 0}
+/* ESCROW BUTTON THAT OPENS INSTRUCTIONS */
+details.escrow-details{border:3px solid #6a1b9a;border-radius:15px;background:white;color:black;padding:0;margin:15px auto;max-width:540px;text-align:left;overflow:hidden}
+details.escrow-details summary{list-style:none;cursor:pointer;background:#6a1b9a;color:white;padding:18px;font-size:18px;font-weight:bold;text-align:center}
+details.escrow-details summary::-webkit-details-marker{display:none}
+details.escrow-details[open] summary{background:#4a1270}
+.escrow-content{padding:18px}
 </style>
 </head>
 <body>
-<div class="nav">
-<button onclick="show('home')">Home</button>
-<button onclick="show('quote')">Quote</button>
-<button onclick="show('track')">Track</button>
-<button onclick="show('price')">Pricing</button>
-<button onclick="show('book')">Book & Pay</button>
+<h1>Zim</h1>
+<p>Tap a button - it scrolls you to that section. No dead buttons.</p>
+
+<!-- ESCROW BUTTON ON HOME PAGE - INSTRUCTIONS HIDDEN UNTIL PRESSED -->
+<details class="escrow-details" id="escrow-home">
+<summary>🔒 ESCROW - Tap To See How It Works ▼</summary>
+<div class="escrow-content">
+<h2>🔒 ESCROW - Safe Pi Payment</h2>
+<p><b>Buyer is safe. Seller is safe. Escrow holds the Pi.</b></p>
+<div class="escrow-box">
+<p><b>How Escrow Works - Instructions:</b></p>
+<div class="step"><b>1. Buyer Pays Pi to Escrow</b><br>Pi goes to Zim Escrow, NOT directly to seller. Never send Pi directly to seller.</div>
+<div class="step"><b>2. Escrow Holds Pi</b><br>Escrow locks Pi. Seller sees: "Pi Secured - Please Deliver".</div>
+<div class="step"><b>3. Seller Delivers</b><br>Seller delivers your product. Check it well before you confirm.</div>
+<div class="step"><b>4. Buyer Confirms</b><br>If you received it and it is good, tap "I Received It".</div>
+<div class="step"><b>5. Escrow Releases Pi to Seller</b><br>Escrow sends Pi to seller. Deal done.</div>
+<p>❌ <b>No delivery? Wrong / Damaged?</b> Tap Dispute - Escrow keeps Pi safe. Pi will NOT go to seller while dispute is open.</p>
+<p>⚠️ <b>Rules:</b><br>• Do NOT pay outside Escrow<br>• Do NOT tap Confirm if you have NOT received<br>• Always check product before confirming</p>
+</div>
+<a class="btn purple" href="#escrow-pay">Pay To Escrow</a>
+<a class="btn green" href="#escrow-confirm">Confirm Delivery - Release Pi</a>
+<a class="btn red" href="#escrow-dispute">Open Dispute</a>
+<a class="btn blue" href="#escrow-track">Track Escrow</a>
+<p style="text-align:center;color:#666;font-size:13px">Tap the purple ESCROW bar again to close instructions.</p>
+</div>
+</details>
+
+<div class="card">
+<h3>Categories - Tap One</h3>
+<a class="btn" href="#all">All</a>
+<a class="btn" href="#electronics">Electronics</a>
+<a class="btn" href="#fashion">Fashion</a>
+<a class="btn" href="#home">Home</a>
+<a class="btn" href="#beauty">Beauty</a>
+<a class="btn" href="#phones">Phones</a>
+<a class="btn" href="#computers">Computers</a>
+<a class="btn" href="#groceries">Groceries</a>
+<a class="btn" href="#sports">Sports</a>
+<a class="btn" href="#baby">Baby & Toys</a>
 </div>
 
-<div id="home" class="page active"><div class="box">
-<h1>Zim Shipping</h1>
-<p>Global shipping platform. Ship from anywhere, to anywhere.</p>
-<p>✅ Fast & Reliable<br>✅ Door to Door<br>✅ Online Tracking<br>✅ Secure Payment</p>
-<button class="btn" onclick="show('quote')">Get a Quote Now</button>
-</div></div>
+<div class="card">
+<a class="btn" href="#buy">Buy</a>
+<a class="btn" href="#sell">Sell</a>
+<a class="btn" href="#track">Track</a>
+<a class="btn purple" href="#escrow-home">🔒 Escrow</a>
+</div>
 
-<div id="quote" class="page"><div class="box">
-<h3>Get a Quote Online</h3>
-<select id="from"><option>From: UK</option><option>From: USA</option><option>From: South Africa</option><option>From: China</option><option>From: Zimbabwe</option></select>
-<select id="to"><option>To: Zimbabwe</option><option>To: UK</option><option>To: USA</option><option>To: South Africa</option><option>To: Anywhere</option></select>
-<input id="weight" type="number" placeholder="Weight in kg e.g. 5">
-<input id="email" type="email" placeholder="Your email">
-<button class="btn" onclick="getQuote()">Get a Quote</button>
-<p id="result"></p>
-<button class="btn" onclick="show('book')" style="margin-top:10px;background:#ff8c00">Continue to Book & Pay →</button>
-</div></div>
+<div class="card" id="all"><h2>All Products - Scroll Down</h2><p>All categories are below on one page. Tap a category above to jump to it. All payments are Pi only + Escrow protected.</p></div>
 
-<div id="track" class="page"><div class="box">
-<h3>Track Package</h3>
-<input id="trackNo" placeholder="Enter Tracking Number e.g. ZIM123">
-<button class="btn" onclick="track()">Track</button>
-<p id="trackResult"></p>
-</div></div>
+<div class="card" id="electronics">
+<h2>Electronics</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"><h3>Wireless Earbuds</h3><p>12 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"><h3>Smart Watch</h3><p>25 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"><h3>Bluetooth Speaker</h3><p>15 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+</div>
 
-<div id="price" class="page"><div class="box">
-<h3>Pricing</h3>
-<p>UK to Zimbabwe: $8 / kg</p>
-<p>USA to Zimbabwe: $10 / kg</p>
-<p>SA to Zimbabwe: $4 / kg</p>
-<p>China to Zimbabwe: $12 / kg</p>
-</div></div>
+<div class="card" id="fashion">
+<h2>Fashion</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Sneakers</h3><p>18 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"><h3>Jacket</h3><p>22 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"><h3>Handbag</h3><p>14 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+</div>
 
-<div id="book" class="page"><div class="box">
-<h3>Book & Pay</h3>
-<input id="bName" placeholder="Your Full Name">
-<input id="bEmail" placeholder="Your Email">
-<input id="bWeight" type="number" placeholder="Weight in kg">
-<input id="bAddress" placeholder="Pickup Address">
-<input id="bDest" placeholder="Delivery Address">
-<select id="payMethod">
-<option value="Pay Later / WhatsApp">Pay Later / WhatsApp</option>
-<option value="Card">Pay with Card / Visa / Mastercard</option>
-<option value="PayPal">Pay with PayPal</option>
-</select>
-<p id="bookPrice"></p>
-<button class="btn" onclick="calcBook()">Calculate Price</button>
-<button class="btn" onclick="payNow()" style="background:#ff8c00;margin-top:10px">Book Now</button>
-<p id="payResult"></p>
-</div></div>
+<div class="card" id="home">
+<h2>Home</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"><h3>LED Lamp</h3><p>10 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500"><h3>Bed Sheet</h3><p>16 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500"><h3>Wall Clock</h3><p>7 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+</div>
 
-<script>
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function getQuote(){let w=document.getElementById('weight').value||1;let price=w*8;document.getElementById('result').innerHTML="Estimated: $"+price+" for "+w+"kg. We will email quote to "+document.getElementById('email').value}
-function track(){let t=document.getElementById('trackNo').value;document.getElementById('trackResult').innerHTML="Package "+t+" is: <b>In Transit - Arriving in 5 days</b>"}
-function calcBook(){let w=document.getElementById('bWeight').value||1;let p=w*8;document.getElementById('bookPrice').innerHTML="Total to Pay: <b>$"+p+"</b>";return p}
-function payNow(){let method=document.getElementById('payMethod').value;let p=calcBook();let name=document.getElementById('bName').value||"Customer";let ref="ZIM"+Math.floor(Math.random()*90000+10000);document.getElementById('payResult').innerHTML="Thank you "+name+"!<br>Booking Ref: <b>"+ref+"</b><br>Amount: $"+p+" via "+method+"<br>We will contact you to confirm payment."}
-</script>
-</body>
-</html>
+<div class="card" id="beauty">
+<h2>Beauty</h2>
+<div class="product"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500"><h3>Face Cream</h3><p>8 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"><h3>Lipstick</h3><p>9 Pi - 🔒 Escrow Protected</p><a class="btn purple" href="#escrow-pay">Buy With Pi - Escrow</a></div>
+<div class="product"><img src="https://images.unsplash.com/photo
