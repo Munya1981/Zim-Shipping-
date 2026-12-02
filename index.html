@@ -6,7 +6,7 @@
 <style>
 body{font-family:Arial;text-align:center;padding:10px;background:#f5f5f5;margin:0}
 .nav{background:#0b6e4f;padding:15px}
-.nav button{background:white;color:#0b6e4f;border:none;padding:10px 15px;margin:3px;border-radius:20px;font-weight:bold}
+.nav button{background:white;color:#0b6e4f;border:none;padding:10px 12px;margin:3px;border-radius:20px;font-weight:bold}
 .box{background:white;padding:20px;border-radius:15px;max-width:420px;margin:15px auto}
 input,select{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:8px}
 .btn{background:#0b6e4f;color:white;padding:15px;border:none;border-radius:10px;font-size:18px;width:100%}
@@ -16,9 +16,10 @@ input,select{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radi
 <body>
 <div class="nav">
 <button onclick="show('home')">Home</button>
-<button onclick="show('quote')">Get Quote</button>
+<button onclick="show('quote')">Quote</button>
 <button onclick="show('track')">Track</button>
 <button onclick="show('price')">Pricing</button>
+<button onclick="show('book')">Book & Pay</button>
 </div>
 
 <div id="home" class="page active"><div class="box">
@@ -36,6 +37,7 @@ input,select{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radi
 <input id="email" type="email" placeholder="Your email">
 <button class="btn" onclick="getQuote()">Get a Quote</button>
 <p id="result"></p>
+<button class="btn" onclick="show('book')" style="margin-top:10px;background:#ff8c00">Continue to Book & Pay →</button>
 </div></div>
 
 <div id="track" class="page"><div class="box">
@@ -53,10 +55,30 @@ input,select{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radi
 <p>China to Zimbabwe: $12 / kg</p>
 </div></div>
 
+<div id="book" class="page"><div class="box">
+<h3>Book & Pay</h3>
+<input id="bName" placeholder="Your Full Name">
+<input id="bEmail" placeholder="Your Email">
+<input id="bWeight" type="number" placeholder="Weight in kg">
+<input id="bAddress" placeholder="Pickup Address">
+<input id="bDest" placeholder="Delivery Address">
+<select id="payMethod">
+<option value="Pay Later / WhatsApp">Pay Later / WhatsApp</option>
+<option value="Card">Pay with Card / Visa / Mastercard</option>
+<option value="PayPal">Pay with PayPal</option>
+</select>
+<p id="bookPrice"></p>
+<button class="btn" onclick="calcBook()">Calculate Price</button>
+<button class="btn" onclick="payNow()" style="background:#ff8c00;margin-top:10px">Book Now</button>
+<p id="payResult"></p>
+</div></div>
+
 <script>
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
 function getQuote(){let w=document.getElementById('weight').value||1;let price=w*8;document.getElementById('result').innerHTML="Estimated: $"+price+" for "+w+"kg. We will email quote to "+document.getElementById('email').value}
 function track(){let t=document.getElementById('trackNo').value;document.getElementById('trackResult').innerHTML="Package "+t+" is: <b>In Transit - Arriving in 5 days</b>"}
+function calcBook(){let w=document.getElementById('bWeight').value||1;let p=w*8;document.getElementById('bookPrice').innerHTML="Total to Pay: <b>$"+p+"</b>";return p}
+function payNow(){let method=document.getElementById('payMethod').value;let p=calcBook();let name=document.getElementById('bName').value||"Customer";let ref="ZIM"+Math.floor(Math.random()*90000+10000);document.getElementById('payResult').innerHTML="Thank you "+name+"!<br>Booking Ref: <b>"+ref+"</b><br>Amount: $"+p+" via "+method+"<br>We will contact you to confirm payment."}
 </script>
 </body>
 </html>
