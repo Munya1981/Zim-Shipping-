@@ -1,19 +1,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Zim Shipping</title>
+<title>Zim Shipping - Global Shipping Platform</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;text-align:center;padding:40px;background:#f5f5f5}
-h1{color:#0b6e4f}
-button{background:#0b6e4f;color:white;padding:15px 30px;border:none;border-radius:10px;font-size:18px}
+body{font-family:Arial;text-align:center;padding:20px;background:#f5f5f5}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input,select{width:90%;padding:12px;margin:8px;border:1px solid #ccc;border-radius:8px}
+button{background:#0b6e4f;color:white;padding:15px 30px;border:none;border-radius:10px;font-size:18px;width:100%}
 </style>
 </head>
 <body>
 <h1>Zim Shipping</h1>
-<p>Fast, reliable shipping to Zimbabwe.</p>
-<p>UK • South Africa • USA to Harare, Bulawayo & Mutare</p>
-<button>Get a Quote</button>
-<p><br>WhatsApp us to book your parcel</p>
+<p>Global shipping platform. Ship from anywhere, to anywhere.</p>
+<div class="box">
+<h3>Get a Quote Online</h3>
+<select id="from"><option>From: UK</option><option>From: USA</option><option>From: South Africa</option><option>From: China</option><option>From: Zimbabwe</option></select>
+<select id="to"><option>To: Zimbabwe</option><option>To: UK</option><option>To: USA</option><option>To: South Africa</option><option>To: Anywhere</option></select>
+<input id="weight" type="number" placeholder="Weight in kg e.g. 5">
+<input id="email" type="email" placeholder="Your email">
+<button onclick="getQuote()">Get a Quote</button>
+<p id="result"></p>
+</div>
+<script>
+function getQuote(){
+let w=document.getElementById('weight').value || 1;
+let price = w * 8;
+document.getElementById('result').innerHTML = "Estimated price: $"+price+" for "+w+"kg.<br>We will email your full quote to "+document.getElementById('email').value;
+}
+</script>
 </body>
 </html>
